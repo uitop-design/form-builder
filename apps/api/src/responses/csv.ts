@@ -1,7 +1,9 @@
 import type { AnswerValue } from '@form-builder/schema';
 
 function escapeCell(value: string): string {
-  return /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+  // Spreadsheet apps execute cells that start with these characters as formulas.
+  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
 export function formatAnswer(value: AnswerValue | undefined): string {
