@@ -4,10 +4,10 @@ import { ZodValidationPipe } from '../common/zod-validation.pipe';
 import {
   ResponseFilter,
   ResponseListQuery,
-  ResponsesService,
   responseFilterSchema,
   responseListSchema,
-} from './responses.service';
+} from './responses.query';
+import { ResponsesService } from './responses.service';
 import { FormSummary, ResponsePage } from './responses.types';
 
 @Controller('forms/:formId')
