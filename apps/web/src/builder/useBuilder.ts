@@ -68,7 +68,12 @@ function reducer(state: BuilderState, action: BuilderAction): BuilderState {
       };
     case 'remove': {
       const index = state.fields.findIndex((field) => field.id === action.id);
-      const fields = state.fields.filter((field) => field.id !== action.id);
+      // Fields that were shown only when the removed field matched lose their condition.
+      const fields = state.fields
+        .filter((field) => field.id !== action.id)
+        .map((field) =>
+          field.condition?.fieldId === action.id ? { ...field, condition: undefined } : field,
+        );
       const neighbour = fields[Math.min(index, fields.length - 1)];
       return { ...state, fields, selectedId: neighbour?.id ?? null, dirty: true };
     }
